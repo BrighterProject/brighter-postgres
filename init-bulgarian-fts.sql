@@ -1,7 +1,7 @@
 CREATE TEXT SEARCH DICTIONARY bulgarian_ispell (
     TEMPLATE = ispell,
-    DictFile = bg_BG,
-    AffFile = bg_BG,
+    DictFile = bg_bg,
+    AffFile = bg_bg,
     StopWords = bulgarian
 );
 

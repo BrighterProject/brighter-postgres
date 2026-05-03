@@ -1,8 +1,8 @@
 FROM postgres:16-alpine
 
 # 1. Copy the dictionary files
-COPY bg_BG.dict /usr/local/share/postgresql/tsearch_data/
-COPY bg_BG.affix /usr/local/share/postgresql/tsearch_data/
+COPY bg_bg.dict /usr/local/share/postgresql/tsearch_data/
+COPY bg_bg.affix /usr/local/share/postgresql/tsearch_data/
 COPY bulgarian.stop /usr/local/share/postgresql/tsearch_data/
 
 # 2. Copy an initialization script to run the SQL commands automatically
