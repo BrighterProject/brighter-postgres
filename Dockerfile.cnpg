@@ -1,0 +1,19 @@
+# CloudNativePG-compatible Postgres 16 image with Bulgarian ispell FTS dictionaries.
+#
+# WHY THIS EXISTS:
+# The stock `Dockerfile` (postgres:16-alpine) is NOT usable by CloudNativePG. CNPG
+# requires its own Debian-based image and never executes /docker-entrypoint-initdb.d/,
+# so neither the tsearch_data files nor init-bulgarian-fts.sql ever landed in the prod
+# cluster. That left `bulgarian::regconfig` undefined and broke property_translations
+# full-text search on prod.
+#
+# This image bakes the Bulgarian dictionary files into the CNPG base image so the
+# `bulgarian` text-search configuration can be created (see bulgarian-fts-reconcile.sql,
+# applied by apply-cnpg-image.sh — CNPG does not auto-run init SQL on an existing cluster).
+FROM ghcr.io/cloudnative-pg/postgresql:16
+
+# COPY into a root-owned system dir; the CNPG image runs as uid 26 at runtime.
+USER root
+COPY --chmod=0644 bg_bg.dict bg_bg.affix bulgarian.stop \
+    /usr/share/postgresql/16/tsearch_data/
+USER 26
